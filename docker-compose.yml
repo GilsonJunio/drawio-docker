@@ -1,0 +1,21 @@
+services:
+  drawio:
+    image: jgraph/drawio:latest
+    container_name: drawio
+    ports:
+      - "60000:8080"
+    restart: unless-stopped
+    environment:
+      - DRAWIO_BASE_URL=http://localhost:60000
+    volumes:
+      - ./data:/var/lib/drawio
+    networks:
+      - drawio-network
+
+networks:
+  drawio-network:
+    driver: bridge
+
+volumes:
+  drawio-data:
+    driver: local
